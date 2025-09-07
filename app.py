@@ -4,6 +4,10 @@ from flask import Flask, request, jsonify, abort, g
 from models import db, Movie, Actor
 import auth  # importiere das auth-modul, nutzen wir zur Laufzeit
 from datetime import datetime
+from flask_cors import CORS
+from dotenv import load_dotenv
+load_dotenv()   # lädt .env in os.environ
+
 
 def _run_auth_check(permission):
     """
@@ -19,6 +23,9 @@ def _run_auth_check(permission):
 
 def create_app(test_config=None):
     app = Flask(__name__)
+    CORS(app, resources={r"/*": {"origins": ["http://localhost:5173", "http://127.0.0.1:5173"]}},
+         supports_credentials=True,
+         allow_headers=["Content-Type", "Authorization"])
     app.config["SQLALCHEMY_DATABASE_URI"] = os.getenv('DATABASE_URL', 'sqlite:///casting.db')
     app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
 
