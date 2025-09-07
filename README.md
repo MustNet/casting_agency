@@ -64,3 +64,12 @@ source venv/bin/activate
 # Windows PowerShell
 venv\Scripts\Activate.ps1
 
+# Frontend Test
+URL: https://casting-agency-udacity-aa8e203e1f1c.herokuapp.com/
+User for Login:
+casting_assistant@gmail.com
+casting_director@gmail.com
+executive_producer@gmail.com
+
+Password: udacity2025!
+
